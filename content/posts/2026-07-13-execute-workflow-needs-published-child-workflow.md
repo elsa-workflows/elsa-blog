@@ -28,7 +28,7 @@ That distinction surfaced in a recent [Elsa community discussion](https://github
 
 ## What does `ExecuteWorkflow` resolve?
 
-`ExecuteWorkflow` resolves a **published workflow graph by definition ID** before it starts a child instance. Its runtime implementation asks `IWorkflowDefinitionService` for that ID using `VersionOptions.Published`; when it cannot find one, it throws an exception stating that no published version was found. You can see that lookup in [the activity source](https://github.com/elsa-workflows/elsa-core/blob/main/src/modules/Elsa.Workflows.Runtime/Activities/ExecuteWorkflow.cs).
+`ExecuteWorkflow` resolves a **published workflow graph by definition ID** before it starts a child instance. Its runtime implementation asks `IWorkflowDefinitionService` for that ID using `VersionOptions.Published`; when it cannot find one, it throws an exception stating that no published version was found. You can see that lookup in [the activity source](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/src/modules/Elsa.Workflows.Runtime/Activities/ExecuteWorkflow.cs).
 
 ```csharp
 var workflowGraph = await workflowDefinitionService.FindWorkflowGraphAsync(
@@ -47,7 +47,7 @@ This gives you a useful mental model: registration answers “can this host cons
 
 `AddWorkflow<T>()` registers a programmatic workflow type with Elsa's runtime. It is the right building block when you want to run that type through the runtime APIs, but it does not turn the type into a persisted, versioned, published managed definition.
 
-The distinction is visible in Elsa's own integration test infrastructure. `TestApplicationBuilder.AddWorkflow<T>()` forwards to `elsa.AddWorkflow<T>()`, while the passing `ExecuteWorkflow` tests use a different route: they load workflow definitions from a directory and populate the registries before running the parent. See [the test setup](https://github.com/elsa-workflows/elsa-core/blob/main/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/ExecuteWorkflowTests.cs).
+The distinction is visible in Elsa's own integration test infrastructure. `TestApplicationBuilder.AddWorkflow<T>()` forwards to `elsa.AddWorkflow<T>()`, while the passing `ExecuteWorkflow` tests use a different route: they load workflow definitions from a directory and populate the registries before running the parent. See [the test setup](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/ExecuteWorkflowTests.cs).
 
 That is why this setup can still fail:
 
@@ -61,7 +61,7 @@ The type is available to the runtime, but `ExecuteWorkflow` is looking for a pub
 
 Create or import the child as a managed definition, then publish a version of it. In an application, that might happen through Elsa Studio, your definition-management integration, or an import process. The exact mechanism can vary, but the state you need is the same: a definition with the expected ID and a published version.
 
-Elsa's [child-workflow integration fixture](https://github.com/elsa-workflows/elsa-core/blob/main/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/Workflows/child-workflow.json) makes the requirement explicit:
+Elsa's [child-workflow integration fixture](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/Workflows/child-workflow.json) makes the requirement explicit:
 
 ```json
 {
@@ -77,7 +77,7 @@ For tests, mirror the integration test's lifecycle rather than only registering 
 3. Publish the child definition.
 4. Populate the registries before running the parent.
 
-The last step matters in test hosts. Elsa's [integration test](https://github.com/elsa-workflows/elsa-core/blob/main/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/ExecuteWorkflowTests.cs) calls `PopulateRegistriesAsync()` before it runs the parent workflow. That helper is a testing detail, not a production deployment recipe; in production, make sure the definition store and registries contain the published child before traffic reaches the parent.
+The last step matters in test hosts. Elsa's [integration test](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/ExecuteWorkflowTests.cs) calls `PopulateRegistriesAsync()` before it runs the parent workflow. That helper is a testing detail, not a production deployment recipe; in production, make sure the definition store and registries contain the published child before traffic reaches the parent.
 
 ## Should you use a managed definition or a programmatic workflow?
 
@@ -89,7 +89,7 @@ Use a managed definition when the parent needs to choose the child by definition
 | Manage child versions and publication | A published managed child definition | The definition store provides the lifecycle `ExecuteWorkflow` expects. |
 | Invoke a C# workflow type directly | A programmatic workflow and the runtime API | Type registration and managed-definition lookup are separate paths. |
 
-This is also a helpful boundary when troubleshooting [resumable workflow state](/blog/suspended-workflows-in-elsa-3-7): a workflow instance's runtime state is not evidence that a managed definition with a particular ID has been published. Check the definition lifecycle independently.
+This is also a helpful boundary when troubleshooting [resumable workflow state](/blog/suspended-workflows-and-elsa-upgrades): a workflow instance's runtime state is not evidence that a managed definition with a particular ID has been published. Check the definition lifecycle independently.
 
 ## A five-step checklist for the “not published” error
 
@@ -126,6 +126,6 @@ Load a published parent and child definition, make the parent's child definition
 ## Primary sources
 
 - [Community question and maintainer explanation: Calling a Child workflow from a Parent workflow fails due to child workflow not being published](https://github.com/elsa-workflows/elsa-core/discussions/6973#discussioncomment-17577881) (accessed July 13, 2026)
-- [Elsa `ExecuteWorkflow` source](https://github.com/elsa-workflows/elsa-core/blob/main/src/modules/Elsa.Workflows.Runtime/Activities/ExecuteWorkflow.cs) (accessed July 13, 2026)
-- [Elsa `ExecuteWorkflow` integration tests](https://github.com/elsa-workflows/elsa-core/blob/main/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/ExecuteWorkflowTests.cs) (accessed July 13, 2026)
-- [Published child workflow fixture](https://github.com/elsa-workflows/elsa-core/blob/main/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/Workflows/child-workflow.json) (accessed July 13, 2026)
+- [Elsa `ExecuteWorkflow` source](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/src/modules/Elsa.Workflows.Runtime/Activities/ExecuteWorkflow.cs) (accessed July 13, 2026)
+- [Elsa `ExecuteWorkflow` integration tests](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/ExecuteWorkflowTests.cs) (accessed July 13, 2026)
+- [Published child workflow fixture](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/test/integration/Elsa.Workflows.IntegrationTests/Activities/ExecuteWorkflow/Workflows/child-workflow.json) (accessed July 13, 2026)

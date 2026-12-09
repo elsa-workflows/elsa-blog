@@ -105,7 +105,7 @@ The extraction doesn't remove BPMN from Elsa. It narrows what Elsa owns.
 
 Under the extraction design, Elsa 4 keeps its `BpmnProcess` activity, feature registration, API endpoints, triggers, recurring schedules, expression integration, activity bindings, and persistence adapter. The shared library owns the BPMN model, XML interchange, token decisions, and the state pruning that requires BPMN knowledge.
 
-This transition is visible in the code. [`Elsa.Activities.Bpmn.Interchange.csproj`](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Activities/Bpmn/Interchange/Elsa.Activities.Bpmn.Interchange.csproj) references `Bpmn.Model` and `Bpmn.Interchange` packages. The engine remains the host while the shared packages own the host-neutral pieces.
+This transition is visible in the code. [`Elsa.Activities.Bpmn.Interchange.csproj`](https://github.com/elsa-workflows/elsa-foundation/blob/e78a8d8ac0e8f17970ec0751a4dfc272dd8ede8a/src/Elsa/Activities/Bpmn/Interchange/Elsa.Activities.Bpmn.Interchange.csproj) references `Bpmn.Model` and `Bpmn.Interchange` packages. The engine remains the host while the shared packages own the host-neutral pieces.
 
 The package rollout preserved that boundary. The project first released only `Bpmn.Model` and `Bpmn.Interchange`, holding `Bpmn.Semantics` and `Bpmn.Runtime.InMemory` until a second host had tested the interpreter port. Elsa 3 supplied that evidence, and the [0.2.0 release](https://github.com/valence-works/bpmn/releases/tag/v0.2.0) made all four packages stable on August 20, 2026.
 

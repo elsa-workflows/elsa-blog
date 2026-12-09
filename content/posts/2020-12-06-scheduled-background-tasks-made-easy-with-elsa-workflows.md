@@ -59,7 +59,7 @@ This might be all you need to implement scheduled jobs.
 But there’s a third option that makes this easier, more flexible and even more powerful.
 
 ## Elsa Workflows
-[Elsa Workflows](https://github.com/elsa-workflows/elsa-core/tree/feature/elsa-2.0) is an open source library for .NET that enables applications to implement both short-running and long-running workflows, either in code, using a designer, or both.
+[Elsa Workflows](https://github.com/elsa-workflows/elsa-core/tree/2.0.0) is an open source library for .NET that enables applications to implement both short-running and long-running workflows, either in code, using a designer, or both.
 
 Even if you have zero interest in working with workflow systems and designers, Elsa comes with an easy to use API to implement background tasks.
 
@@ -106,7 +106,7 @@ Implementing this with Quartz.NET would require you to manually schedule a new j
 
 And of course it would be quite sad for the dog to be walked on Monday mornings only. Fortunately Elsa makes it easy to fix that by just declaring another workflow class that takes good care of the dog.
 
-To learn more about Elsa, checkout the [project on GitHub](https://github.com/elsa-workflows/elsa-core/tree/feature/elsa-2.0).
+To learn more about Elsa, checkout the [project on GitHub](https://github.com/elsa-workflows/elsa-core/tree/2.0.0).
 
 > Note: the Elsa-related code described in this article targets Elsa 2.0-preview.
 

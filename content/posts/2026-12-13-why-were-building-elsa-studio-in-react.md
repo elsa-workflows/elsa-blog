@@ -8,14 +8,18 @@ authors: ["sipke"]
 category: "Engineering"
 tags: ["studio", "extensibility", "architecture"]
 featuredImage: "../assets/2026-12-13-why-were-building-elsa-studio-in-react/designer.png"
-featuredImageAlt: "Elsa Studio’s React preview showing an order intake workflow with an HTTP endpoint, a Write Line activity and an HTTP response."
+featuredImageAlt: "The Order intake workflow in Elsa Studio’s React preview, with the POST /orders endpoint selected and connected to Log order and Return response."
 ---
 
 # Why we’re building Elsa Studio in React
 
 One of the things I particularly like about the new workflow designer is the little **+** on an activity’s output port.
 
-Click it and an activity picker appears right there. You pick an activity and the designer adds it to the workflow and connects it to the activity you started from.
+Click it and an activity picker appears right there. Here I’ve clicked the **+** next to **Log order** and searched for “Write HTTP Response”.
+
+![The activity picker beside Log order shows HTTP Response as the result for “Write HTTP Response”.](../assets/2026-12-13-why-were-building-elsa-studio-in-react/picker.png)
+
+When I select **HTTP Response**, the designer adds it to the workflow and connects it to **Log order** for me.
 
 I realise this probably doesn’t sound terribly exciting. Try it a few times though, and then go back to creating the activity first, positioning it where you want it and connecting the two.
 

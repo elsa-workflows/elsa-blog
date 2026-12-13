@@ -36,7 +36,7 @@ Five merged pull requests change that for the Elsa 3.9 line: [#7891](https://git
 > - Promise-returning expressions are awaited without holding a thread pool thread, and workflow cancellation reaches Jint's execution loop.
 > - Elsa builds less evaluator state for ordinary expressions, but enum constants now surface as names instead of numbers.
 
-> **Availability:** These changes merged into `main` on August 16, 2026. They are absent from the [`release/3.8.0` branch](https://github.com/elsa-workflows/elsa-core/tree/release/3.8.0) and from [Elsa 3.8.0 RC1](https://github.com/elsa-workflows/elsa-core/releases/tag/3.8.0-rc1), so they are Elsa 3.9 work rather than Elsa 3.8 work. No 3.9 package includes them yet. Build from a source revision containing Core PRs #7891-#7895, or wait for a 3.9 preview or release. Keep Core modules on aligned versions when you test the change.
+> **Availability:** These changes merged into `main` on August 16, 2026. They are absent from the [`release/3.8.0` branch](https://github.com/elsa-workflows/elsa-core/tree/3.8.0) and from [Elsa 3.8.0 RC1](https://github.com/elsa-workflows/elsa-core/releases/tag/3.8.0-rc1), so they are Elsa 3.9 work rather than Elsa 3.8 work. No 3.9 package includes them yet. Build from a source revision containing Core PRs #7891-#7895, or wait for a 3.9 preview or release. Keep Core modules on aligned versions when you test the change.
 
 ## What now stops a runaway expression?
 
@@ -178,5 +178,5 @@ Once an Elsa 3.9 package includes the merged work, start with a staging host, ke
 - [Core PR #7894: Update Jint to 4.15.3 and stop blocking on promises](https://github.com/elsa-workflows/elsa-core/pull/7894), Elsa Workflows, merged 2026-08-16 and retrieved 2026-08-17.
 - [Core PR #7895: Adopt the Jint 4.15 host-integration surface](https://github.com/elsa-workflows/elsa-core/pull/7895), Elsa Workflows, merged 2026-08-16 and retrieved 2026-08-17.
 - [`JintOptions` execution constraints](https://github.com/elsa-workflows/elsa-core/blob/7328a0f14d4f6e21cb422f649c5d9eb0471d159a/src/modules/Elsa.Expressions.JavaScript/Options/JintOptions.cs), Elsa Core, retrieved 2026-08-17.
-- [`release/3.8.0` branch](https://github.com/elsa-workflows/elsa-core/tree/release/3.8.0), Elsa Core, retrieved 2026-08-18.
+- [`release/3.8.0` branch](https://github.com/elsa-workflows/elsa-core/tree/3.8.0), Elsa Core, retrieved 2026-08-18.
 - [Elsa Core 3.8.0 RC1](https://github.com/elsa-workflows/elsa-core/releases/tag/3.8.0-rc1), published 2026-08-17 without the five JavaScript evaluator changes.

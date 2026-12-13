@@ -41,9 +41,9 @@ When Elsa resumes a workflow instance, it does not simply take the latest workfl
 
 The current runtime path is more concrete than that. `LocalWorkflowClient` loads the stored workflow instance, takes its persisted `WorkflowState`, resolves the workflow graph using the stored `DefinitionVersionId`, and passes that state back into the workflow runner.
 
-You can see that shape in [`LocalWorkflowClient.RunInstanceAsync`](https://github.com/elsa-workflows/elsa-core/blob/main/src/modules/Elsa.Workflows.Runtime/Services/LocalWorkflowClient.cs) and the private `GetWorkflowGraphAsync` overload that builds a `WorkflowDefinitionHandle.ByDefinitionVersionId(workflowInstance.DefinitionVersionId)`.
+You can see that shape in [`LocalWorkflowClient.RunInstanceAsync`](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/src/modules/Elsa.Workflows.Runtime/Services/LocalWorkflowClient.cs) and the private `GetWorkflowGraphAsync` overload that builds a `WorkflowDefinitionHandle.ByDefinitionVersionId(workflowInstance.DefinitionVersionId)`.
 
-Bookmarks have their own path. `WorkflowResumer` looks up stored bookmarks by filter, creates a workflow client for each `bookmark.WorkflowInstanceId`, and resumes by passing the stored `bookmark.Id` into the run request. That is in [`WorkflowResumer`](https://github.com/elsa-workflows/elsa-core/blob/main/src/modules/Elsa.Workflows.Runtime/Services/WorkflowResumer.cs).
+Bookmarks have their own path. `WorkflowResumer` looks up stored bookmarks by filter, creates a workflow client for each `bookmark.WorkflowInstanceId`, and resumes by passing the stored `bookmark.Id` into the run request. That is in [`WorkflowResumer`](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/src/modules/Elsa.Workflows.Runtime/Services/WorkflowResumer.cs).
 
 So an upgrade has to preserve more than "there is still a workflow with this name."
 
@@ -60,7 +60,7 @@ That is not unusual for a workflow engine. It is exactly what makes long-running
 
 Elsa does have compatibility support in places. Those hooks are useful, but they should not be read as a general-purpose suspended-instance migration system.
 
-For example, [`SerializationTypeResolver`](https://github.com/elsa-workflows/elsa-core/blob/main/src/modules/Elsa.Common/Serialization/SerializationTypeResolver.cs) can resolve registered aliases and some legacy type names. Current code also has forwarded-type support in places, such as the obsolete `EventBookmarkPayload` forwarding to `EventStimulus`.
+For example, [`SerializationTypeResolver`](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/src/modules/Elsa.Common/Serialization/SerializationTypeResolver.cs) can resolve registered aliases and some legacy type names. Current code also has forwarded-type support in places, such as the obsolete `EventBookmarkPayload` forwarding to `EventStimulus`.
 
 That is useful. It means some renamed or moved types can still be read.
 
@@ -72,7 +72,7 @@ For a focused example of that contract, see [why custom Elsa payloads can return
 
 The discussion surfaced a good example: event bookmark casing. In Elsa 3.2, `EventBookmarkPayload.EventName` normalized values to lowercase. In the current runtime, the old payload type is forwarded, and event stimuli are handled differently. If stored bookmarks were created with one casing assumption and the newer runtime computes a different stimulus hash, a resume operation can fail to find what looks like the "same" event from a user's point of view.
 
-Another example is `FlowScope`. In Elsa 3.2, the flow scope stored an owner activity ID and a dictionary of activity flow states. In current code, [`FlowScope`](https://github.com/elsa-workflows/elsa-core/blob/main/src/modules/Elsa.Workflows.Core/Activities/Flowchart/Models/FlowScope.cs) tracks visit counts for activities and connections. Both represent flowchart execution state, but they are not the same serialized shape.
+Another example is `FlowScope`. In Elsa 3.2, the flow scope stored an owner activity ID and a dictionary of activity flow states. In current code, [`FlowScope`](https://github.com/elsa-workflows/elsa-core/blob/3.9.0/src/modules/Elsa.Workflows.Core/Activities/Flowchart/Models/FlowScope.cs) tracks visit counts for activities and connections. Both represent flowchart execution state, but they are not the same serialized shape.
 
 That does not make either design wrong. It just means old suspended instances may contain data that was valid for the old runtime, not automatically valid for the new one.
 

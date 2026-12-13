@@ -39,7 +39,7 @@ This relates closely to the broader CShells model. CShells gives a .NET host nam
 
 ## What does the modular server wire up?
 
-The current `Elsa.ModularServer.Web` sample wires shell infrastructure once. It adds host assemblies, a NuPlane assembly provider, configuration, path routing, authentication/authorization, and a common Elsa feature baseline ([Program.cs](https://github.com/elsa-workflows/elsa-core/blob/release/3.8.0/src/apps/Elsa.ModularServer.Web/Program.cs), 2026).
+The current `Elsa.ModularServer.Web` sample wires shell infrastructure once. It adds host assemblies, a NuPlane assembly provider, configuration, path routing, authentication/authorization, and a common Elsa feature baseline ([Program.cs](https://github.com/elsa-workflows/elsa-core/blob/3.8.0/src/apps/Elsa.ModularServer.Web/Program.cs), 2026).
 
 The shape is intentionally different from a single global Elsa runtime:
 
@@ -71,7 +71,7 @@ That code sets the host-wide shell environment. The per-shell feature list and f
 
 ## What does configuration look like?
 
-The sample `appsettings.Example.json` uses `CShells:Shells` as an array of shell objects. The default shell enables a small workflow server with SQLite persistence ([appsettings.Example.json](https://github.com/elsa-workflows/elsa-core/blob/release/3.8.0/src/apps/Elsa.ModularServer.Web/appsettings.Example.json), 2026):
+The sample `appsettings.Example.json` uses `CShells:Shells` as an array of shell objects. The default shell enables a small workflow server with SQLite persistence ([appsettings.Example.json](https://github.com/elsa-workflows/elsa-core/blob/3.8.0/src/apps/Elsa.ModularServer.Web/appsettings.Example.json), 2026):
 
 ```json
 {
@@ -133,7 +133,7 @@ The interesting part is not the JSON syntax. It is that the host can apply diffe
 
 ## What do feature classes describe?
 
-Feature classes now carry more of the module contract. `HttpFeature`, for example, declares two manifest categories, display metadata, dependencies on `HttpJavaScriptFeature` and `ResilienceFeature`, and HTTP-specific options ([HttpFeature.cs](https://github.com/elsa-workflows/elsa-core/blob/release/3.8.0/src/modules/Elsa.Http/ShellFeatures/HttpFeature.cs), 2026).
+Feature classes now carry more of the module contract. `HttpFeature`, for example, declares two manifest categories, display metadata, dependencies on `HttpJavaScriptFeature` and `ResilienceFeature`, and HTTP-specific options ([HttpFeature.cs](https://github.com/elsa-workflows/elsa-core/blob/3.8.0/src/modules/Elsa.Http/ShellFeatures/HttpFeature.cs), 2026).
 
 ```csharp
 [ManifestFeatureCategory("HTTP")]
@@ -148,7 +148,7 @@ public class HttpFeature : IMiddlewareShellFeature
 }
 ```
 
-The SQLite workflow persistence feature shows a different kind of value. It combines definition, instance, and runtime persistence into one feature and declares that it needs SQLite-style infrastructure ([SqliteWorkflowPersistenceShellFeature.cs](https://github.com/elsa-workflows/elsa-core/blob/release/3.8.0/src/modules/Elsa.Persistence.EFCore.Sqlite/ShellFeatures/SqliteWorkflowPersistenceShellFeature.cs), 2026).
+The SQLite workflow persistence feature shows a different kind of value. It combines definition, instance, and runtime persistence into one feature and declares that it needs SQLite-style infrastructure ([SqliteWorkflowPersistenceShellFeature.cs](https://github.com/elsa-workflows/elsa-core/blob/3.8.0/src/modules/Elsa.Persistence.EFCore.Sqlite/ShellFeatures/SqliteWorkflowPersistenceShellFeature.cs), 2026).
 
 ```csharp
 [ManifestFeatureCategory("Persistence")]

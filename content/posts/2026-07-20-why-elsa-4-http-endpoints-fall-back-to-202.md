@@ -30,7 +30,7 @@ The useful idea is not simply that synchronous responses are possible. It is tha
 
 ## What changed in Elsa 4's HTTP endpoint model?
 
-Elsa 4 now exposes two response modes on `HttpEndpoint`: `Async`, the default, and `Sync`. The [response-mode contract](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Http/Core/ResponseMode.cs) keeps this choice separate from route identity, so changing response delivery does not create a different HTTP trigger.
+Elsa 4 now exposes two response modes on `HttpEndpoint`: `Async`, the default, and `Sync`. The [response-mode contract](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Http/Core/ResponseMode.cs) keeps this choice separate from route identity, so changing response delivery does not create a different HTTP trigger.
 
 ```csharp
 public enum ResponseMode
@@ -40,7 +40,7 @@ public enum ResponseMode
 }
 ```
 
-The distinction is tested as behavior, not just configuration. The [host-level acceptance suite](https://github.com/elsa-workflows/elsa-foundation/blob/main/tests/Elsa/Activities/Http/IntegrationTests/HttpEndpointSyncResponseEndToEndTests.cs) covers six cases: a live authored response, suspension before a response, request timeout, the unchanged async baseline, a mid-flow resume, and protection against persisting live request services.
+The distinction is tested as behavior, not just configuration. The [host-level acceptance suite](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/tests/Elsa/Activities/Http/IntegrationTests/HttpEndpointSyncResponseEndToEndTests.cs) covers six cases: a live authored response, suspension before a response, request timeout, the unchanged async baseline, a mid-flow resume, and protection against persisting live request services.
 
 This extends the execution seam described in [Building Elsa 4 Week 8](/blog/building-elsa-4-week-8). The runtime may drain work inline, but that does not erase the durable workflow model around it.
 
@@ -74,7 +74,7 @@ Suspension ends the live-response opportunity because the original `HttpContext`
 
 This makes an old source of confusion explicit. In Elsa 3, [issue #4895](https://github.com/elsa-workflows/elsa-core/issues/4895) documents a workflow that reached `WriteHttpResponse` after a `Delay`. By then the workflow had resumed from background work and no original HTTP context remained. Elsa 4 does not pretend that such a response can still target the old connection.
 
-The fallback also applies to distributed execution. The [forwarding actor](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Workflows/Runtime/Distributed/Services/ForwardingWorkflowExecutionActor.cs) sends only the durable command envelope to the owning node. Request-affine options are dropped at that process boundary, so another node cannot accidentally inherit a live request.
+The fallback also applies to distributed execution. The [forwarding actor](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Workflows/Runtime/Distributed/Services/ForwardingWorkflowExecutionActor.cs) sends only the durable command envelope to the owning node. Request-affine options are dropped at that process boundary, so another node cannot accidentally inherit a live request.
 
 That is the same operational principle behind safe [suspended-workflow upgrades](/blog/suspended-workflows-and-elsa-upgrades): persist the information needed to continue, never a live runtime resource.
 
@@ -92,7 +92,7 @@ var instruction = new HttpResponseInstruction(
 return ValueTask.FromResult(ActivityTransition.Complete(instruction));
 ```
 
-After the activity attempt commits, the request-owned [`HttpResponseInstructionDelivery`](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Activities/Http/Services/HttpResponseInstructionDelivery.cs) looks for the committed result and writes it to the response. This keeps the activity isolated and makes the response instruction inspectable as normal workflow output.
+After the activity attempt commits, the request-owned [`HttpResponseInstructionDelivery`](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Activities/Http/Services/HttpResponseInstructionDelivery.cs) looks for the committed result and writes it to the response. This keeps the activity isolated and makes the response instruction inspectable as normal workflow output.
 
 <!-- [UNIQUE INSIGHT] -->
 
@@ -137,10 +137,10 @@ That makes the fallback a feature, not a failure. It preserves the workflow inst
 - [`elsa-foundation` PR #605: synchronous HTTP responses](https://github.com/elsa-workflows/elsa-foundation/pull/605), merged 2026-07-10 and accessed 2026-07-20.
 - [`elsa-foundation` PR #757: typed value flow](https://github.com/elsa-workflows/elsa-foundation/pull/757), merged 2026-07-17 and accessed 2026-07-20.
 - [Typed HTTP response result commit](https://github.com/elsa-workflows/elsa-foundation/commit/ead8acd9f624994173e4895a8f0804d21d506061), committed 2026-07-16 and accessed 2026-07-20.
-- [Elsa 4 `ResponseMode` source](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Http/Core/ResponseMode.cs), accessed 2026-07-20.
-- [Elsa 4 HTTP endpoint middleware](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Activities/Http/Middleware/HttpEndpointMiddleware.cs), accessed 2026-07-20.
-- [Committed HTTP response instruction delivery](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Activities/Http/Services/HttpResponseInstructionDelivery.cs), accessed 2026-07-20.
-- [Distributed forwarding actor](https://github.com/elsa-workflows/elsa-foundation/blob/main/src/Elsa/Workflows/Runtime/Distributed/Services/ForwardingWorkflowExecutionActor.cs), accessed 2026-07-20.
-- [Elsa 4 synchronous HTTP acceptance tests](https://github.com/elsa-workflows/elsa-foundation/blob/main/tests/Elsa/Activities/Http/IntegrationTests/HttpEndpointSyncResponseEndToEndTests.cs), accessed 2026-07-20.
+- [Elsa 4 `ResponseMode` source](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Http/Core/ResponseMode.cs), accessed 2026-07-20.
+- [Elsa 4 HTTP endpoint middleware](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Activities/Http/Middleware/HttpEndpointMiddleware.cs), accessed 2026-07-20.
+- [Committed HTTP response instruction delivery](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Activities/Http/Services/HttpResponseInstructionDelivery.cs), accessed 2026-07-20.
+- [Distributed forwarding actor](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/src/Elsa/Workflows/Runtime/Distributed/Services/ForwardingWorkflowExecutionActor.cs), accessed 2026-07-20.
+- [Elsa 4 synchronous HTTP acceptance tests](https://github.com/elsa-workflows/elsa-foundation/blob/00a771456b0320e5397cce967bf343754f279aad/tests/Elsa/Activities/Http/IntegrationTests/HttpEndpointSyncResponseEndToEndTests.cs), accessed 2026-07-20.
 - [Elsa 3 issue #4895: workflow resumes without the original HTTP context](https://github.com/elsa-workflows/elsa-core/issues/4895), accessed 2026-07-20.
 - [Elsa 3 HTTP workflow guide](https://docs.elsaworkflows.io/guides/http-workflows), accessed 2026-07-20.
